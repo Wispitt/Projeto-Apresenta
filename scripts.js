@@ -15,14 +15,13 @@ function showAll(arrayDiscount = listOption) {
         <li>
             <img src="${iten.src}">
             <h4>${iten.name}</h4>
-            <p class="valor">R$ ${iten.price}</p>
+            <p class="valor">R$ ${iten.price.toFixed(2)}</p>
         </li>
     `;
     });
 
     allList.innerHTML = myLi;
 }
-
 
 function mapAll() {
     const porcentage = listOption.map((item) => ({
@@ -31,26 +30,34 @@ function mapAll() {
     }));
     showAll(porcentage);
 }
+
 function valueAll() {
-    const productAll = listOption.reduce((acc, value) => {
-    return acc += value.price;
-    }, 0);
-    valuePriceAll.innerHTML = `Valor total sem desconto: R$ ${productAll}`;
-    const procuctAllDiscount = listOption.reduce((acc, value) => {
-        return acc += value.price * 0.9
-    }, 0);
-    valueProcentageAll.innerHTML = `Valor total com desconto: R$ ${procuctAllDiscount}`;
+    const totalSemDesconto = listOption.reduce((acc, item) => acc + item.price, 0);
+    const totalComDesconto = totalSemDesconto * 0.9;
+
+    valuePriceAll.innerHTML = `Valor total sem desconto: R$ ${totalSemDesconto.toFixed(2)}`;
+    valueProcentageAll.innerHTML = `Valor total com desconto: R$ ${totalComDesconto.toFixed(2)}`;
+
     setTimeout(() => {
         valuePriceAll.innerHTML = '';
         valueProcentageAll.innerHTML = '';
     }, 4000);
 }
 
+function filterVegan() {
+    const veganTrue = listOption.filter((item) => {
+        return item.vegan === true;
+    });
+    showAll(veganTrue);
+
+
+}
 
 
 buttonScreen.addEventListener('click', () => showAll());
 buttonPorcentage.addEventListener('click', mapAll);
 buttonTotal.addEventListener('click', valueAll);
+buttonFilter.addEventListener('click', filterVegan);
 
 
 
@@ -63,27 +70,8 @@ buttonTotal.addEventListener('click', valueAll);
 
 
 
-/* buttonPorcentage.onclick = () => {
-    const porcentage = listOption.map((item) => {
-        return item.price * 0.1 + item.price;
-    });
-}
+/* 
+valuePriceAll.innerHTML = `Valor total sem desconto: R$ ${productAll}`
+`Valor total com desconto: R$
 
-buttonFilter.onclick = () => {
-    const filterVegan = listOption.filter((item) => {
-        return item.vegan === true;
-    });
-}
-
-buttonTotal.onclick = () => {
-    const totalPrice = listOption.reduce((acc, item) => {
-        
-    });
-}
-
-buttonScreen.onclick = () => {
-    document.querySelectorAll('#all-products').forEach((div) => {
-        div.style.opacity = 1;
-    });
-}
 */
